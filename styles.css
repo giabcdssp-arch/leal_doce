@@ -1074,3 +1074,56 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reviews-launcher { max-width: 180px; }
   .reviews-launcher-label { max-width: 112px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+
+/* Correção do menu mobile:
+   o backdrop-filter do cabeçalho cria um containing block para position:fixed.
+   O painel agora fica ancorado logo abaixo do cabeçalho e ocupa a altura restante. */
+@media (max-width: 760px) {
+  .site-header {
+    overflow: visible;
+  }
+
+  .main-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    height: calc(100dvh - var(--header-height) - env(safe-area-inset-top));
+    max-height: calc(100vh - var(--header-height) - env(safe-area-inset-top));
+    min-height: 0;
+    padding: 22px 22px calc(28px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  }
+
+  .main-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .menu-toggle {
+    flex: 0 0 43px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .menu-toggle:focus-visible,
+  .main-nav a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  .main-nav { padding-inline: 18px; }
+  .main-nav > a:not(.nav-order) { font-size: 23px; padding-block: 17px; }
+}
