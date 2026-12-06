@@ -504,6 +504,27 @@
     if (textarea) textarea.required = delivery;
   }
 
+  // Filtros do cardápio: delegação para continuar funcionando após a
+  // reconstrução dinâmica dos botões e também em telas sensíveis ao toque.
+  $(".filters")?.addEventListener("click", event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const button = target?.closest(".filter-button[data-filter]");
+    if (!button) return;
+
+    event.preventDefault();
+    const selected = button.dataset.filter || "todos";
+    $(".filters")?.querySelectorAll(".filter-button").forEach(item => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+
+    $$("#product-grid .product-card").forEach(card => {
+      const matches = selected === "todos" || card.dataset.category === selected;
+      card.hidden = !matches;
+    });
+  });
+
   // Delegação global em fase de captura: mantém os controles clicáveis mesmo
   // quando os cards são recriados pelo catálogo dinâmico em navegadores móveis.
   document.addEventListener("click", event => {
