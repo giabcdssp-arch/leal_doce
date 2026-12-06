@@ -504,17 +504,36 @@
     if (textarea) textarea.required = delivery;
   }
 
-  [grid, managedCustomGrid].forEach(host => host?.addEventListener("click", event => {
-    const button = event.target.closest("[data-configure]");
-    if (button) openProduct(button.dataset.configure);
-  }));
-  document.querySelector(".personalized-grid")?.addEventListener("click", event => {
-    const button = event.target.closest("[data-custom-configure]");
-    if (button) {
+  // Delegação global em fase de captura: mantém os controles clicáveis mesmo
+  // quando os cards são recriados pelo catálogo dinâmico em navegadores móveis.
+  document.addEventListener("click", event => {
+    const configureButton = event.target.closest("[data-configure]");
+    if (configureButton) {
       event.preventDefault();
-      openProduct(button.dataset.customConfigure);
+      openProduct(configureButton.dataset.configure);
+      return;
     }
-  });
+    const customButton = event.target.closest("[data-custom-configure]");
+    if (customButton) {
+      event.preventDefault();
+      openProduct(customButton.dataset.customConfigure);
+      return;
+    }
+    if (event.target.closest("[data-cart-open]")) {
+      event.preventDefault();
+      showDialog(cartDialog);
+      return;
+    }
+    if (event.target.closest("[data-cart-close]")) {
+      event.preventDefault();
+      closeDialog(cartDialog);
+      return;
+    }
+    if (event.target.closest("[data-product-close]")) {
+      event.preventDefault();
+      closeDialog(productDialog);
+    }
+  }, true);
   optionsWrap?.addEventListener("change", (event) => {
     if (event.target.name === "cakeSize") {
       const isKg = event.target.value === "kg";
@@ -534,9 +553,6 @@
   });
   optionsWrap?.addEventListener("input", updateDialogSummary);
   productForm?.addEventListener("submit", addActiveProduct);
-  $$('[data-cart-open]').forEach(button => button.addEventListener("click", () => showDialog(cartDialog)));
-  $$('[data-cart-close]').forEach(button => button.addEventListener("click", () => closeDialog(cartDialog)));
-  $$('[data-product-close]').forEach(button => button.addEventListener("click", () => closeDialog(productDialog)));
   cartDialog?.addEventListener("click", event => { if (event.target === cartDialog) closeDialog(cartDialog); });
   productDialog?.addEventListener("click", event => { if (event.target === productDialog) closeDialog(productDialog); });
   cartItems?.addEventListener("click", event => {
