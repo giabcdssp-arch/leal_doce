@@ -1643,3 +1643,169 @@ button, a { -webkit-tap-highlight-color: transparent; }
     gap: clamp(18px, 3.2vw, 25px);
   }
 }
+
+
+/* AJUSTE FINAL — centralização da navbar e área de toque dos controles mobile */
+@media (max-width: 760px) {
+  .header-inner { grid-template-columns: 1fr auto; }
+  .main-nav,
+  .main-nav.is-open {
+    justify-content: center !important;
+    gap: 0 !important;
+    padding-inline: 0 !important;
+    margin-inline: auto !important;
+    text-align: center;
+  }
+  .main-nav > a:not(.nav-order) {
+    flex: 0 1 auto !important;
+    justify-content: center;
+    padding-inline: clamp(5px, 1.65vw, 12px) !important;
+    font-size: clamp(8px, 2.15vw, 10px) !important;
+    letter-spacing: 0 !important;
+  }
+  .main-nav .mobile-order { display: none !important; }
+
+  /* Evita que camadas decorativas dos cards interceptem o toque. */
+  .product-grid,
+  .product-card,
+  .product-card .product-image,
+  .product-card .product-info,
+  .product-card .product-actions,
+  .personalized-card,
+  .personalized-card-content,
+  .filters { pointer-events: auto !important; }
+  .product-card::before,
+  .product-card::after,
+  .product-image::before,
+  .product-image::after,
+  .product-info::before,
+  .product-info::after { pointer-events: none !important; }
+
+  .product-grid button,
+  .personalized-grid button,
+  .filters button,
+  [data-cart-open],
+  [data-cart-close],
+  [data-product-close],
+  .header-order {
+    position: relative !important;
+    z-index: 20 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  .product-grid .product-configure,
+  .personalized-grid .personalized-action {
+    min-height: 44px !important;
+    padding: 9px 7px !important;
+    font-size: 8px !important;
+    line-height: 1.25 !important;
+  }
+  .floating-cart { z-index: 150 !important; pointer-events: auto !important; touch-action: manipulation !important; }
+  .product-dialog, .cart-dialog { z-index: 300 !important; }
+}
+
+@media (max-width: 390px) {
+  .main-nav > a:not(.nav-order) { padding-inline: 4px !important; font-size: 8px !important; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .product-grid .product-info { padding: 10px 8px !important; }
+  .product-grid .product-info h3 { font-size: 13px !important; }
+  .product-grid .product-info p { font-size: 8px !important; }
+  .product-grid .product-configure { min-height: 42px !important; font-size: 7.5px !important; }
+}
+
+
+/* CORREÇÃO FINAL MOBILE: navbar centralizada, botões tocáveis e carrinho fixo. */
+@media (max-width: 760px) {
+  .main-nav,
+  .main-nav.is-open {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(7px, 2.4vw, 15px) !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: 8px !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-padding-inline: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-nav > a:not(.nav-order) {
+    flex: 0 0 auto !important;
+    padding-inline: clamp(3px, 1vw, 8px) !important;
+    text-align: center !important;
+  }
+
+  /* Carrinho sempre visível no canto inferior direito, inclusive em celulares. */
+  .floating-cart {
+    display: inline-flex !important;
+    position: fixed !important;
+    right: max(14px, env(safe-area-inset-right)) !important;
+    bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 9999 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    min-height: 48px !important;
+    padding: 0 14px !important;
+  }
+
+  .floating-cart:active { transform: scale(.97); }
+  .floating-cart .icon,
+  .floating-cart span,
+  .floating-cart .cart-count { pointer-events: none; }
+
+  /* Evita camadas visuais interceptarem os toques nos controles. */
+  .product-grid button,
+  .personalized-grid button,
+  .filters button,
+  .menu-toggle,
+  .header-order,
+  .floating-cart,
+  .icon-button,
+  .quantity-control button,
+  .remove-cart-item,
+  .checkout-form button,
+  .reviews-form button {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .product-card::before,
+  .product-card::after,
+  .product-image::before,
+  .product-image::after,
+  .personalized-card::before,
+  .personalized-card::after { pointer-events: none !important; }
+}
+
+@media (max-width: 390px) {
+  .main-nav,
+  .main-nav.is-open {
+    gap: 4px !important;
+    padding-inline: 5px !important;
+  }
+  .main-nav > a:not(.nav-order) {
+    font-size: 8px !important;
+    padding-inline: 3px !important;
+  }
+  .floating-cart {
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+}

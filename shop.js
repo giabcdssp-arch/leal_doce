@@ -507,29 +507,31 @@
   // Delegação global em fase de captura: mantém os controles clicáveis mesmo
   // quando os cards são recriados pelo catálogo dinâmico em navegadores móveis.
   document.addEventListener("click", event => {
-    const configureButton = event.target.closest("[data-configure]");
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    if (!target) return;
+    const configureButton = target.closest("[data-configure]");
     if (configureButton) {
       event.preventDefault();
       openProduct(configureButton.dataset.configure);
       return;
     }
-    const customButton = event.target.closest("[data-custom-configure]");
+    const customButton = target.closest("[data-custom-configure]");
     if (customButton) {
       event.preventDefault();
       openProduct(customButton.dataset.customConfigure);
       return;
     }
-    if (event.target.closest("[data-cart-open]")) {
+    if (target.closest("[data-cart-open]")) {
       event.preventDefault();
       showDialog(cartDialog);
       return;
     }
-    if (event.target.closest("[data-cart-close]")) {
+    if (target.closest("[data-cart-close]")) {
       event.preventDefault();
       closeDialog(cartDialog);
       return;
     }
-    if (event.target.closest("[data-product-close]")) {
+    if (target.closest("[data-product-close]")) {
       event.preventDefault();
       closeDialog(productDialog);
     }
