@@ -190,6 +190,20 @@
     </article>`;
   }
 
+  function applyCatalogFilter(category) {
+    const selectedCategory = String(category || "todos");
+    $$(".filters .filter-button").forEach(button => {
+      const active = (button.dataset.filter || "todos") === selectedCategory;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $$("#product-grid .product-card").forEach(card => {
+      const matches = selectedCategory === "todos" || card.dataset.category === selectedCategory;
+      card.hidden = !matches;
+      card.setAttribute("aria-hidden", String(!matches));
+    });
+  }
+
   function renderCatalogFilters(regularProducts) {
     const filters = $(".filters");
     if (!filters) return;
@@ -197,14 +211,17 @@
     const categories = [...new Map(regularProducts.map(product => [product.category, product.categoryName])).entries()];
     const existingTodos = '<button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>';
     filters.innerHTML = existingTodos + categories.map(([slug, name]) => `<button class="filter-button" type="button" data-filter="${esc(slug)}" aria-pressed="false">${esc(name)}</button>`).join("");
-    const activeButton = filters.querySelector(`[data-filter="${CSS.escape(active)}"]`);
-    if (activeButton) {
-      filters.querySelectorAll(".filter-button").forEach(button => {
-        const isActive = button === activeButton;
-        button.classList.toggle("is-active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
+
+    // Clique vinculado diretamente aos botões recém-renderizados.
+    filters.querySelectorAll(".filter-button").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        applyCatalogFilter(button.dataset.filter);
       });
-    }
+    });
+
+    const activeButton = filters.querySelector(`[data-filter="${CSS.escape(active)}"]`);
+    applyCatalogFilter(activeButton ? active : "todos");
   }
 
   function renderProductsMarquee() {
@@ -503,27 +520,6 @@
     if (wrap) wrap.hidden = !delivery;
     if (textarea) textarea.required = delivery;
   }
-
-  // Filtros do cardápio: delegação para continuar funcionando após a
-  // reconstrução dinâmica dos botões e também em telas sensíveis ao toque.
-  $(".filters")?.addEventListener("click", event => {
-    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-    const button = target?.closest(".filter-button[data-filter]");
-    if (!button) return;
-
-    event.preventDefault();
-    const selected = button.dataset.filter || "todos";
-    $(".filters")?.querySelectorAll(".filter-button").forEach(item => {
-      const active = item === button;
-      item.classList.toggle("is-active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-
-    $$("#product-grid .product-card").forEach(card => {
-      const matches = selected === "todos" || card.dataset.category === selected;
-      card.hidden = !matches;
-    });
-  });
 
   // Delegação global em fase de captura: mantém os controles clicáveis mesmo
   // quando os cards são recriados pelo catálogo dinâmico em navegadores móveis.
