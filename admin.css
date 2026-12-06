@@ -103,3 +103,129 @@
 .admin-review-actions button:hover{background:#a23b45;color:white}
 .admin-review-actions button:disabled{opacity:.55;cursor:wait}
 @media(max-width:540px){.admin-review-card{padding:14px}.admin-review-top{flex-direction:column;gap:8px}.admin-review-actions button{width:100%}}
+
+
+/* ============================================================
+   RESPONSIVIDADE FINAL — painel administrativo Leal_Doce
+   ============================================================ */
+.admin-body { min-width: 320px; overflow-x: clip; }
+.admin-topbar { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); gap: 14px; }
+.admin-main, .dashboard-view, .admin-section, .admin-panel, .settings-panel { min-width: 0; }
+.admin-nav { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: var(--gold) #eee5da; -webkit-overflow-scrolling: touch; }
+.admin-nav-item { min-height: 44px; white-space: nowrap; }
+.admin-section { scroll-margin-top: 90px; }
+.admin-stats article, .manage-card, .order-card, .admin-review-card { min-width: 0; }
+.admin-stats article strong { overflow-wrap: anywhere; }
+.order-card, .admin-review-card, .manage-card-copy, .admin-modal-form { overflow-wrap: anywhere; }
+.order-status-row select, .toolbar-field select { max-width: 100%; }
+.admin-modal { width: min(560px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; }
+.admin-modal-form { max-height: inherit; }
+.admin-modal-form input, .admin-modal-form select, .admin-modal-form textarea,
+.settings-form input, .settings-form textarea { min-width: 0; }
+.admin-form .password-field { min-width: 0; }
+.admin-form input, .admin-modal-form input, .admin-modal-form select,
+.admin-modal-form textarea, .settings-form input, .settings-form textarea { max-width: 100%; }
+
+@media (max-width: 800px) {
+  .admin-topbar { min-height: 66px; }
+  .admin-main { width: calc(100% - 32px); padding-top: 34px; padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  .dashboard-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .dashboard-heading > div:first-child { width: 100%; }
+  .dashboard-heading h1 { font-size: clamp(34px, 8vw, 46px); }
+  .dashboard-actions { width: 100%; }
+  .dashboard-actions .button { flex: 1 1 0; min-height: 44px; }
+  .admin-nav { position: sticky; top: 0; z-index: 15; margin: 0 -4px 20px; padding: 6px; background: rgba(238,229,218,.96); backdrop-filter: blur(10px); }
+  .admin-nav-item { padding: 11px 13px; font-size: 10px; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 22px; }
+  .admin-stats article { padding: 15px; }
+  .admin-stats article span { font-size: 9px; line-height: 1.4; }
+  .admin-stats article strong { font-size: clamp(20px, 5vw, 27px); }
+  .panel-heading { align-items: flex-start; flex-direction: column; }
+  .panel-heading > * { max-width: 100%; }
+  .panel-heading > .button, .panel-heading > button.button { width: 100%; }
+  .toolbar-field { width: 100%; }
+  .toolbar-field select { width: 100%; min-height: 44px; }
+  .management-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .admin-panel, .settings-panel { padding: 18px; }
+  .orders-list { min-width: 0; }
+  .order-card { padding: 16px; }
+  .order-card-body { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  .order-items { grid-column: 1 / -1; }
+  .admin-review-card { padding: 15px; }
+}
+
+@media (max-width: 540px) {
+  .admin-topbar { min-height: 62px; padding-block: 9px; }
+  .admin-topbar .brand-name { font-size: 25px; }
+  .admin-back { max-width: 46%; font-size: 10px; line-height: 1.35; text-align: right; }
+  .admin-main { width: calc(100% - 24px); padding-top: 25px; }
+  .admin-login { margin-top: 8px; padding: 22px 18px; }
+  .admin-login h1 { font-size: clamp(32px, 9vw, 42px); }
+  .auth-tabs { position: sticky; top: 0; z-index: 4; }
+  .auth-tab { min-height: 44px; }
+  .admin-nav { margin-inline: -1px; gap: 5px; }
+  .admin-nav-item { padding: 10px 11px; font-size: 9px; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .admin-stats article { padding: 13px 11px; }
+  .admin-stats article strong { font-size: clamp(19px, 6vw, 24px); }
+  .management-grid { grid-template-columns: minmax(0,1fr); }
+  .manage-card { display: grid; grid-template-columns: minmax(100px, 34%) minmax(0,1fr); }
+  .manage-card img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
+  .manage-card-copy { padding: 12px; }
+  .manage-card-copy h3 { font-size: 18px; }
+  .manage-card-copy p { font-size: 10px; }
+  .manage-actions { flex-wrap: wrap; }
+  .manage-actions button { min-height: 40px; }
+  .category-row { align-items: stretch; flex-direction: column; gap: 11px; }
+  .category-actions { width: 100%; }
+  .category-actions button { min-height: 42px; }
+  .order-card-body { grid-template-columns: minmax(0,1fr); }
+  .order-items { grid-column: auto; }
+  .order-status-row { align-items: stretch; flex-direction: column; }
+  .order-status-row label { align-items: stretch; flex-direction: column; }
+  .order-status-row select { width: 100%; min-height: 44px; }
+  .order-amount-edit { width: 100%; }
+  .order-amount-edit input { flex: 1 1 120px; width: auto; min-height: 40px; }
+  .order-amount-edit button { min-height: 40px; }
+  .panel-heading h2, .settings-panel h2 { font-size: 25px; }
+  .admin-modal { width: calc(100vw - 12px); max-width: calc(100vw - 12px); max-height: calc(96dvh - env(safe-area-inset-bottom)); margin: auto auto 0; border-radius: 10px 10px 0 0; }
+  .admin-modal-form { gap: 11px; padding: 17px 15px calc(18px + env(safe-area-inset-bottom)); }
+  .admin-modal-form input, .admin-modal-form select, .admin-modal-form textarea,
+  .settings-form input, .settings-form textarea, .admin-form input { font-size: 16px; }
+  .modal-actions { display: grid; grid-template-columns: 1fr; }
+  .modal-actions .button { width: 100%; min-height: 44px; }
+  .admin-review-top { gap: 8px; }
+  .admin-review-actions button { width: 100%; min-height: 42px; }
+}
+
+@media (max-width: 360px) {
+  .admin-main { width: calc(100% - 18px); }
+  .admin-topbar { padding-inline: 10px; }
+  .admin-topbar .brand-name { font-size: 23px; }
+  .admin-back { font-size: 9px; }
+  .admin-stats { grid-template-columns: minmax(0,1fr); }
+  .manage-card { grid-template-columns: 92px minmax(0,1fr); }
+  .manage-card img { min-height: 146px; }
+  .admin-nav-item { padding-inline: 9px; }
+  .admin-panel, .settings-panel { padding: 14px; }
+}
+
+/* Ajuste visual mobile do administrador: mantém a identidade do desktop. */
+@media (max-width: 540px) {
+  .admin-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .management-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .manage-card { display: flex; flex-direction: column; min-width: 0; }
+  .manage-card img { width: 100%; height: 128px; min-height: 0; }
+  .manage-card-copy { min-width: 0; padding: 12px; }
+  .manage-card-copy h3 { font-size: 17px; }
+  .manage-card-copy p { min-height: 0; font-size: 10px; }
+  .manage-actions { flex-wrap: wrap; }
+  .manage-actions button { min-width: 0; min-height: 39px; padding-inline: 7px; font-size: 9px; }
+  .admin-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; }
+  .admin-nav-item { flex: 0 0 auto; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .management-grid { grid-template-columns: minmax(0,1fr); }
+  .manage-card { display: grid; grid-template-columns: 112px minmax(0,1fr); }
+  .manage-card img { height: 100%; min-height: 145px; }
+}
