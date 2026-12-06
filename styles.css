@@ -1127,3 +1127,242 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .main-nav { padding-inline: 18px; }
   .main-nav > a:not(.nav-order) { font-size: 23px; padding-block: 17px; }
 }
+
+
+/* ============================================================
+   NAVEGAÇÃO MOBILE NO ESTILO DESKTOP + CARDS DO CATÁLOGO
+   ============================================================ */
+@media (max-width: 760px) {
+  :root {
+    --header-height: 112px;
+  }
+
+  .site-header {
+    height: var(--header-height);
+    overflow: visible;
+  }
+
+  /* Cabeçalho em duas linhas: marca/ação acima e links abaixo. */
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 52px 38px;
+    align-content: center;
+    align-items: center;
+    gap: 0 10px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    display: none !important;
+  }
+
+  .header-order {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex !important;
+    align-self: center;
+    justify-self: end;
+    min-height: 35px;
+    padding: 0 11px;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 8px;
+    letter-spacing: .045em;
+  }
+
+  .main-nav,
+  .main-nav.is-open {
+    position: static !important;
+    inset: auto !important;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(5px, 1.5vw, 12px);
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    transition: none;
+  }
+
+  .main-nav > a:not(.nav-order) {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 8px 0 7px;
+    border: 0;
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: clamp(8px, 2.55vw, 10.5px);
+    font-weight: 600;
+    letter-spacing: .01em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .main-nav > a:not(.nav-order)::after {
+    inset: auto 0 0;
+    height: 1px;
+    display: block;
+  }
+
+  .main-nav > a:not(.nav-order):hover {
+    color: var(--gold-light);
+  }
+
+  .main-nav .mobile-order {
+    display: none !important;
+  }
+}
+
+/* Em celulares, os cards passam a usar a largura toda:
+   foto na parte superior e texto/ações abaixo, sem coluna estreita. */
+@media (max-width: 640px) {
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px;
+  }
+
+  .product-card,
+  .product-card-wide {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-column: auto !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .product-card .product-image,
+  .product-card-wide .product-image {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .product-card .product-image img,
+  .product-card-wide .product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card .product-info,
+  .product-card-wide .product-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    padding: 17px 17px 18px;
+    box-sizing: border-box;
+  }
+
+  .product-card .product-meta,
+  .product-card .product-info h3,
+  .product-card .product-info p,
+  .product-card .product-price,
+  .product-card .product-actions {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .product-card .product-info h3 {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.2;
+  }
+
+  .product-card .product-info p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .product-card .product-actions,
+  .product-card .product-configure {
+    width: 100%;
+  }
+
+  .product-card .product-configure {
+    min-height: 46px;
+    justify-content: center;
+    font-size: 9px;
+    white-space: normal;
+  }
+
+  .personalized-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .personalized-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .personalized-card-image {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .personalized-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .personalized-card-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-inner {
+    column-gap: 7px;
+  }
+
+  .main-nav {
+    gap: 5px;
+  }
+
+  .main-nav > a:not(.nav-order) {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .header-order {
+    min-height: 33px;
+    padding-inline: 8px;
+    font-size: 7px;
+  }
+}
